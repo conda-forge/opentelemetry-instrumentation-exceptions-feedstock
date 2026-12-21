@@ -33,7 +33,7 @@ tests:
         - opentelemetry.instrumentation.exceptions
       pip_check: true
       python_version:
-        - ${{ python_min }}
+        - ${{ python_min }}.*
         - '*'
   - requirements:
       run:
