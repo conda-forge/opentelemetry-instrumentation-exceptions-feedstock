@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: 0.67b1
+  version: "0.67b2"
 
 package:
   name: opentelemetry-instrumentation-exceptions
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/o/opentelemetry-instrumentation-exceptions/opentelemetry_instrumentation_exceptions-${{ version }}.tar.gz
-  sha256: c90a939c6843a999610b200e357f78592da0ebfd40b3a29c4c2f93313ebc1f2a
+  sha256: ee13b36abd5b25534357d2005ab882e9a61047a6f9c06a915370f6f69bc7a73f
 
 build:
   number: 0
@@ -23,7 +23,7 @@ requirements:
     - pip
   run:
     - python >=${{ python_min }}
-    - opentelemetry-api ~=1.42
+    - opentelemetry-api ~=1.46
     - opentelemetry-instrumentation ==${{ version }}
     - opentelemetry-semantic-conventions ==${{ version }}
 
@@ -33,8 +33,8 @@ tests:
         - opentelemetry.instrumentation.exceptions
       pip_check: true
       python_version:
+        - ${{ python_min }}
         - '*'
-        - ${{ python_min }}.*
   - requirements:
       run:
         - pytest
@@ -43,7 +43,7 @@ tests:
       source:
         - tests/
     script:
-      - pytest -vv tests
+      - python -m pytest -vv tests
 
 about:
   summary: OpenTelemetry unhandled exceptions instrumentation
